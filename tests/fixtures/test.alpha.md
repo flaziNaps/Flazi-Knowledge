@@ -1,0 +1,47 @@
+---
+schema_version: "1.0"
+id: "test.alpha"
+title: "synthetic test data"
+aliases: []
+domain: "test"
+status: learning
+mastery:
+  current: unassessed
+  target: null
+  last_assessed_at: null
+  latest_assessment_id: null
+retention:
+  status: unassessed
+  last_reviewed_at: null
+  next_review_at: null
+  interval_days: null
+  latest_review_id: null
+relations:
+  prerequisites: []
+  related: []
+  part_of: []
+  applications: []
+  implementations: []
+  contrasts_with: []
+sources: []
+created_at: "2026-01-01T00:00:00Z"
+updated_at: "2026-01-10T00:00:00Z"
+---
+
+## 核心知识
+
+## 设计动机
+
+## 工作原理
+
+## 个人理解
+
+## 实际应用
+
+## 错误认知
+
+## 待验证假设
+
+## 未解决问题
+
+## 参考资料

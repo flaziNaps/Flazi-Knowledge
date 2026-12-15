@@ -1,0 +1,45 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$defs:
+  id: {type: string, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$'}
+  text: {type: string, pattern: '\S'}
+  time: {type: string, format: date-time, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$'}
+type: object
+additionalProperties: false
+required: [schema_version, id, node_id, scheduled_at, reviewed_at, recorded_at, status, method, task, answer, result, retention_status, interval_days, next_review_at, reason]
+properties:
+  schema_version: {const: "1.0"}
+  id: {allOf: [{type: string, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$'}, {pattern: '^review\.'}]}
+  node_id: {$ref: '#/$defs/id'}
+  scheduled_at: {$ref: '#/$defs/time'}
+  reviewed_at: {anyOf: [{$ref: '#/$defs/time'}, {type: 'null'}]}
+  recorded_at: {$ref: '#/$defs/time'}
+  status: {enum: [completed, skipped, paused, deferred]}
+  method: {$ref: '#/$defs/text'}
+  task: {$ref: '#/$defs/text'}
+  answer: {anyOf: [{$ref: '#/$defs/text'}, {type: 'null'}]}
+  result: {enum: [recalled, partial, missed, null]}
+  retention_status: {enum: [unassessed, forgotten, fragile, stable]}
+  interval_days: {anyOf: [{type: integer, minimum: 1}, {type: 'null'}]}
+  next_review_at: {anyOf: [{$ref: '#/$defs/time'}, {type: 'null'}]}
+  reason: {$ref: '#/$defs/text'}
+  assessment_id: {$ref: '#/$defs/id'}
+allOf:
+  - if: {properties: {status: {const: completed}}}
+    then:
+      properties:
+        reviewed_at: {type: string}
+        answer: {type: string}
+        result: {type: string}
+        retention_status: {not: {const: unassessed}}
+        interval_days: {type: integer}
+        next_review_at: {type: string}
+    else:
+      properties:
+        reviewed_at: {type: 'null'}
+        answer: {type: 'null'}
+        result: {type: 'null'}
+      not: {required: [assessment_id]}
+  - if: {properties: {status: {const: deferred}}}
+    then: {properties: {next_review_at: {type: string}}}
+  - if: {properties: {status: {const: paused}}}
+    then: {properties: {next_review_at: {type: 'null'}}}

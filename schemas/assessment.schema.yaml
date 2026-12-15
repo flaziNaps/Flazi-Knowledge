@@ -1,0 +1,22 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$defs:
+  id: {type: string, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$'}
+  text: {type: string, pattern: '\S'}
+  time: {type: string, format: date-time, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$'}
+type: object
+additionalProperties: false
+required: [schema_version, id, node_id, assessed_at, method, previous_level, new_level, evidence, independence, rationale, issues, recommendations]
+properties:
+  schema_version: {const: "1.0"}
+  id: {allOf: [{type: string, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$'}, {pattern: '^assessment\.'}]}
+  node_id: {$ref: '#/$defs/id'}
+  assessed_at: {$ref: '#/$defs/time'}
+  method: {enum: [explanation, quiz, coding, practice, source_analysis, engineering, synthesis]}
+  previous_level: {enum: [unassessed, L0, L1, L2, L3, L4, L5]}
+  new_level: {enum: [unassessed, L0, L1, L2, L3, L4, L5]}
+  evidence: {$ref: '#/$defs/text'}
+  independence: {enum: [independent, prompted, guided]}
+  rationale: {$ref: '#/$defs/text'}
+  issues: {type: array, uniqueItems: true, items: {$ref: '#/$defs/text'}}
+  recommendations: {type: array, uniqueItems: true, items: {$ref: '#/$defs/text'}}
+  corrects: {$ref: '#/$defs/id'}

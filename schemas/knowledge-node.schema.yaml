@@ -1,0 +1,48 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$defs:
+  id: {type: string, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$'}
+  text: {type: string, pattern: '\S'}
+  time: {type: string, format: date-time, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$'}
+type: object
+additionalProperties: false
+required: [schema_version, id, title, aliases, domain, status, mastery, retention, relations, sources, created_at, updated_at]
+properties:
+  schema_version: {const: "1.0"}
+  id: {allOf: [{type: string, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$'}, {not: {pattern: '^(assessment|review|resource)\.'}}]}
+  title: {$ref: '#/$defs/text'}
+  aliases: {type: array, uniqueItems: true, items: {$ref: '#/$defs/text'}}
+  domain: {$ref: '#/$defs/text'}
+  status: {enum: [learning, active, paused, archived]}
+  mastery:
+    type: object
+    additionalProperties: false
+    required: [current, target, last_assessed_at, latest_assessment_id]
+    properties:
+      current: {enum: [unassessed, L0, L1, L2, L3, L4, L5]}
+      target: {enum: [null, L0, L1, L2, L3, L4, L5]}
+      last_assessed_at: {anyOf: [{$ref: '#/$defs/time'}, {type: 'null'}]}
+      latest_assessment_id: {anyOf: [{$ref: '#/$defs/id'}, {type: 'null'}]}
+  retention:
+    type: object
+    additionalProperties: false
+    required: [status, last_reviewed_at, next_review_at, interval_days, latest_review_id]
+    properties:
+      status: {enum: [unassessed, forgotten, fragile, stable]}
+      last_reviewed_at: {anyOf: [{$ref: '#/$defs/time'}, {type: 'null'}]}
+      next_review_at: {anyOf: [{$ref: '#/$defs/time'}, {type: 'null'}]}
+      interval_days: {anyOf: [{type: integer, minimum: 1}, {type: 'null'}]}
+      latest_review_id: {anyOf: [{$ref: '#/$defs/id'}, {type: 'null'}]}
+  relations:
+    type: object
+    additionalProperties: false
+    required: [prerequisites, related, part_of, applications, implementations, contrasts_with]
+    properties:
+      prerequisites: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+      related: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+      part_of: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+      applications: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+      implementations: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+      contrasts_with: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+  sources: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+  created_at: {$ref: '#/$defs/time'}
+  updated_at: {$ref: '#/$defs/time'}

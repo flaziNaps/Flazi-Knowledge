@@ -1,0 +1,15 @@
+.obsidian/
+.trash/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.pem
+*.key
+.aws/
+.agents/
+.codex/

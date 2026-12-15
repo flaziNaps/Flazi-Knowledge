@@ -1,0 +1,39 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$defs:
+  id: {type: string, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$'}
+  text: {type: string, pattern: '\S'}
+  time: {type: string, format: date-time, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$'}
+type: object
+additionalProperties: false
+required: [schema_version, id, title, type, author, url, local_path, version, domain, node_ids, credibility, reason, stage, prerequisites, last_verified_at]
+properties:
+  schema_version: {const: "1.0"}
+  id: {allOf: [{type: string, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+$'}, {pattern: '^resource\.'}]}
+  title: {$ref: '#/$defs/text'}
+  type: {enum: [official_docs, textbook, university_course, paper, source_code, lab, blog, video, discussion]}
+  author: {anyOf: [{$ref: '#/$defs/text'}, {type: 'null'}]}
+  url: {anyOf: [{type: string, format: uri, pattern: '^https?://[^/\s]+\S*$'}, {type: 'null'}]}
+  local_path: {anyOf: [{$ref: '#/$defs/text'}, {type: 'null'}]}
+  version: {anyOf: [{$ref: '#/$defs/text'}, {type: 'null'}]}
+  domain: {$ref: '#/$defs/text'}
+  node_ids: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+  credibility: {enum: [primary, reviewed, community, unverified]}
+  reason: {$ref: '#/$defs/text'}
+  stage: {enum: [introductory, intermediate, advanced, reference]}
+  prerequisites: {type: array, uniqueItems: true, items: {$ref: '#/$defs/id'}}
+  last_verified_at: {anyOf: [{$ref: '#/$defs/time'}, {type: 'null'}]}
+  source:
+    type: object
+    additionalProperties: false
+    required: [repository, ref_type, ref, path, location]
+    properties:
+      repository: {$ref: '#/$defs/text'}
+      ref_type: {enum: [branch, tag, commit]}
+      ref: {$ref: '#/$defs/text'}
+      path: {$ref: '#/$defs/text'}
+      location: {$ref: '#/$defs/text'}
+anyOf:
+  - properties: {url: {type: string}}
+  - properties: {local_path: {type: string}}
+if: {properties: {type: {const: source_code}}}
+then: {required: [source]}

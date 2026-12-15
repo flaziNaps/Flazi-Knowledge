@@ -1,0 +1,6 @@
+prerequisites: {meaning: A 依赖前置知识 B, reverse: B 是哪些节点的前置知识, symmetric: false, acyclic: true}
+related: {meaning: A 与 B 相关, reverse: 双向邻居, symmetric: true, acyclic: false}
+part_of: {meaning: A 是 B 的组成部分, reverse: B 的组成部分, symmetric: false, acyclic: true}
+applications: {meaning: B 是 A 的应用, reverse: B 应用了什么, symmetric: false, acyclic: false}
+implementations: {meaning: B 是 A 的实现, reverse: B 实现了什么, symmetric: false, acyclic: false}
+contrasts_with: {meaning: A 与 B 可对比, reverse: 双向邻居, symmetric: true, acyclic: false}
