@@ -6,16 +6,16 @@ aliases: ["Phase 04-D synthetic FIFO fixture"]
 domain: "test"
 status: learning
 mastery:
-  current: unassessed
+  current: L2
   target: null
-  last_assessed_at: null
-  latest_assessment_id: null
+  last_assessed_at: "2026-12-15T09:03:00Z"
+  latest_assessment_id: "assessment.dot-integration-queue"
 retention:
-  status: unassessed
-  last_reviewed_at: null
-  next_review_at: null
-  interval_days: null
-  latest_review_id: null
+  status: stable
+  last_reviewed_at: "2026-12-15T09:03:00Z"
+  next_review_at: "2026-12-16T09:03:00Z"
+  interval_days: 1
+  latest_review_id: "review.dot-integration-queue"
 relations:
   prerequisites: []
   related: []
@@ -25,7 +25,7 @@ relations:
   contrasts_with: []
 sources: []
 created_at: "2026-12-15T09:00:00Z"
-updated_at: "2026-12-15T09:01:00Z"
+updated_at: "2026-12-15T09:04:00Z"
 ---
 
 ## 核心知识
