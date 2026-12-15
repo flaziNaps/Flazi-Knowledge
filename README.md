@@ -1,6 +1,6 @@
 # Flazi-Knowledge
 
-Flazi Learning Agent 的个人知识库，V1.0 · Phase 02。用 Markdown 保存学习内容，YAML Frontmatter 保存可校验状态，Git 保留变更历史。
+Flazi Learning Agent 的个人知识库，V1.0 · Phase 03-C。用 Markdown 保存学习内容，YAML Frontmatter 保存可校验状态，Git 保留变更历史。
 
 **隐私提示**　当前 origin 是公开仓库。个人记录保留在本地。普通 git push 可能把整个提交历史公开，写入远端前应确认单独授权的私有目标。
 
@@ -24,3 +24,20 @@ python3 -m unittest discover -s tests -v
 - [Dot 与 Obsidian 集成指南](docs/integration-guide.md) · [开发报告](development/phase-02-report.md) · [变更记录](CHANGELOG.md)
 
 模板和测试独立存放。当前未接入 Dot，未启用自动调度。
+
+## 学习技能
+
+可按需单独读取，或由同一 Agent 按[共享契约](shared/knowledge-base-contract.md)顺序执行。
+
+- [knowledge-distillation](skills/knowledge-distillation/SKILL.md) 提炼笔记、错误记录与候选证据。
+- [knowledge-graph](skills/knowledge-graph/SKILL.md) 查询、查重、维护节点与关系。
+- [mastery-assessment](skills/mastery-assessment/SKILL.md) 核验证据并追加正式等级评估。
+- [adaptive-review](skills/adaptive-review/SKILL.md) 组织主动回忆，维护复习记录与保持状态。
+- [adaptive-teaching](skills/adaptive-teaching/SKILL.md) 按意图和反馈调整讲解、推导与纠错。
+- [code-mentor](skills/code-mentor/SKILL.md) 处理源码阅读、编程实验、调试与工程交付。
+
+从本仓库根运行上述测试，无需另设知识库路径。tests/fixtures 下的 before 和 after 仅用于隔离回放，行为演练只提供起始材料。见 [03-A 验收场景](tests/scenarios/phase-03-a.md)和[开发报告](development/phase-03-a-report.md)。
+
+[03-B 验收场景](tests/scenarios/phase-03-b.md) · [03-B 开发报告](development/phase-03-b-report.md)
+
+[03-C 验收场景](tests/scenarios/phase-03-c.md) · [03-C 开发报告](development/phase-03-c-report.md)

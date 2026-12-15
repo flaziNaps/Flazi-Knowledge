@@ -13,3 +13,5 @@ __pycache__/
 .aws/
 .agents/
 .codex/
+
+.pytest_cache/
