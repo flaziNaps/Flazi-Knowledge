@@ -1,5 +1,9 @@
 # 变更记录
 
+## 2026-12-15 · Phase 03-D
+
+新增 learning-planner 与 learning-research，整合八技能路由、规划确认和资源核验规则，补充跨领域隔离验收。
+
 ## 2026-12-15 · Phase 03-C
 
 新增 adaptive-teaching 和 code-mentor，补充六技能交接、混合提示归因、跨会话查重与部分落地恢复验证。

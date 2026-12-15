@@ -1,6 +1,6 @@
 # Flazi-Knowledge
 
-Flazi Learning Agent 的个人知识库，V1.0 · Phase 03-C。用 Markdown 保存学习内容，YAML Frontmatter 保存可校验状态，Git 保留变更历史。
+Flazi Learning Agent 的个人知识库，V1.0 · Phase 03-D。用 Markdown 保存学习内容，YAML Frontmatter 保存可校验状态，Git 保留变更历史。
 
 **隐私提示**　当前 origin 是公开仓库。个人记录保留在本地。普通 git push 可能把整个提交历史公开，写入远端前应确认单独授权的私有目标。
 
@@ -35,9 +35,15 @@ python3 -m unittest discover -s tests -v
 - [adaptive-review](skills/adaptive-review/SKILL.md) 组织主动回忆，维护复习记录与保持状态。
 - [adaptive-teaching](skills/adaptive-teaching/SKILL.md) 按意图和反馈调整讲解、推导与纠错。
 - [code-mentor](skills/code-mentor/SKILL.md) 处理源码阅读、编程实验、调试与工程交付。
+- [learning-planner](skills/learning-planner/SKILL.md) 提议路线、分析依赖、整理进度与报告。
+- [learning-research](skills/learning-research/SKILL.md) 检索资料、核验来源和维护资源。
+
+按[八技能路由表](shared/knowledge-base-contract.md#路由)选择主导方。提案须经用户采纳才成为正式路线。资料推荐默认不写库。
 
 从本仓库根运行上述测试，无需另设知识库路径。tests/fixtures 下的 before 和 after 仅用于隔离回放，行为演练只提供起始材料。见 [03-A 验收场景](tests/scenarios/phase-03-a.md)和[开发报告](development/phase-03-a-report.md)。
 
 [03-B 验收场景](tests/scenarios/phase-03-b.md) · [03-B 开发报告](development/phase-03-b-report.md)
 
 [03-C 验收场景](tests/scenarios/phase-03-c.md) · [03-C 开发报告](development/phase-03-c-report.md)
+
+[03-D 验收场景](tests/scenarios/phase-03-d.md) · [Phase 03 整体开发报告](development/phase-03-d-report.md)
